@@ -71,7 +71,7 @@ public final class SolvgramServerArchiveController: UITableViewController {
     public override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         switch section {
         case 0:
-            return self.text("The server keeps records for 24 hours after the last captured change. Open Solvgram at least once a day to sync. Downloaded archive data stays in this device's separate cache until you clear it.", "Сервер хранит записи 24 часа после последнего сохранённого изменения. Открывайте Solvgram хотя бы раз в сутки для синхронизации. Скачанный архив остаётся в отдельном кеше на этом устройстве до его очистки.")
+            return self.text("The server keeps records for 24 hours after the last captured change. Open typ0k at least once a day to sync. Downloaded archive data stays in this device's separate cache until you clear it.", "Сервер хранит записи 24 часа после последнего сохранённого изменения. Открывайте typ0k хотя бы раз в сутки для синхронизации. Скачанный архив остаётся в отдельном кеше на этом устройстве до его очистки.")
         case 1:
             if let error = self.state.error {
                 switch error {
@@ -87,7 +87,7 @@ public final class SolvgramServerArchiveController: UITableViewController {
             }
             return self.text("Access is linked to this Telegram account. Get a single-use connection code from the server owner. Connecting enables keeping deleted messages, edits and disappearing media on this device.", "Доступ привязан к этому аккаунту Telegram. Получите одноразовый код подключения у владельца сервера. Подключение включает сохранение удалённых сообщений, правок и исчезающих медиа на этом устройстве.")
         case 2:
-            return self.text("This size covers downloads from the server. Solvgram Cache also includes local saves and lets you clear each category separately. Saved messages appear in their chats.", "Здесь показаны скачанные с сервера данные. В «Кеше Solvgram» также учтены локальные сохранения; каждую категорию можно очистить отдельно. Сохранённые сообщения отображаются в своих чатах.")
+            return self.text("This size covers downloads from the server. typ0k Cache also includes local saves and lets you clear each category separately. Saved messages appear in their chats.", "Здесь показаны скачанные с сервера данные. В «Кеше typ0k» также учтены локальные сохранения; каждую категорию можно очистить отдельно. Сохранённые сообщения отображаются в своих чатах.")
         default:
             return self.state.connected ? self.text("Disconnecting this device does not stop recording on the server or remove already restored messages.", "Отключение устройства не останавливает запись на сервере и не удаляет уже восстановленные сообщения.") : nil
         }
@@ -135,7 +135,7 @@ public final class SolvgramServerArchiveController: UITableViewController {
                 let size = ByteCountFormatter.string(fromByteCount: self.state.cacheBytes, countStyle: .file)
                 content.secondaryText = size + " · " + self.text("Records: ", "Записей: ") + String(self.state.cacheCount)
             } else {
-                content.text = self.text("Manage Solvgram Cache", "Управление кешем Solvgram")
+                content.text = self.text("Manage typ0k Cache", "Управление кешем typ0k")
                 content.secondaryText = self.text("All local saves · Clear by category", "Все локальные сохранения · Очистка по категориям")
                 cell.accessoryType = .disclosureIndicator
                 cell.selectionStyle = .default

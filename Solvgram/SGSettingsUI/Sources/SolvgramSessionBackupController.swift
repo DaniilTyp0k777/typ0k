@@ -78,14 +78,14 @@ final class SolvgramSessionBackupController: UITableViewController {
         } else if indexPath.section == 1 {
             if self.sessions.isEmpty {
                 content.text = self.text("No Saved Sessions", "Нет сохранённых сессий")
-                content.secondaryText = self.text("Create a backup of the accounts added to Solvgram.", "Создайте копию аккаунтов, добавленных в Solvgram.")
+                content.secondaryText = self.text("Create a backup of the accounts added to typ0k.", "Создайте копию аккаунтов, добавленных в typ0k.")
                 content.textProperties.color = .secondaryLabel
                 cell.selectionStyle = .none
                 cell.isUserInteractionEnabled = false
             } else {
                 let session = self.sessions[indexPath.row]
                 content.text = session.name
-                content.secondaryText = (session.loggedIn ? self.text("Added to Solvgram", "Добавлен в Solvgram") : self.text("Available to restore", "Можно восстановить")) + "\n" + self.formatter.string(from: session.date)
+                content.secondaryText = (session.loggedIn ? self.text("Added to typ0k", "Добавлен в typ0k") : self.text("Available to restore", "Можно восстановить")) + "\n" + self.formatter.string(from: session.date)
                 cell.accessoryType = .disclosureIndicator
             }
         } else {
@@ -106,7 +106,7 @@ final class SolvgramSessionBackupController: UITableViewController {
         } else if indexPath.section == 1, self.sessions.indices.contains(indexPath.row) {
             self.showSession(self.sessions[indexPath.row])
         } else if indexPath.section == 2, !self.sessions.isEmpty {
-            self.confirm(title: self.text("Delete all backups?", "Удалить все резервные копии?"), message: self.text("Accounts stay signed in to Solvgram. Their saved copies will be deleted from Keychain.", "Аккаунты останутся в Solvgram. Их сохранённые копии будут удалены из Связки ключей.")) { [weak self] in self?.store.deleteBackup(id: nil) }
+            self.confirm(title: self.text("Delete all backups?", "Удалить все резервные копии?"), message: self.text("Accounts stay signed in to typ0k. Their saved copies will be deleted from Keychain.", "Аккаунты останутся в typ0k. Их сохранённые копии будут удалены из Связки ключей.")) { [weak self] in self?.store.deleteBackup(id: nil) }
         }
     }
 
@@ -114,12 +114,12 @@ final class SolvgramSessionBackupController: UITableViewController {
         let sheet = UIAlertController(title: session.name, message: "ID: \(session.userId)\n" + self.formatter.string(from: session.date), preferredStyle: .alert)
         sheet.addAction(UIAlertAction(title: self.text("Delete Backup", "Удалить резервную копию"), style: .destructive, handler: { [weak self] _ in
             guard let self else { return }
-            self.confirm(title: self.text("Delete this backup?", "Удалить эту резервную копию?"), message: self.text("The account stays signed in to Solvgram.", "Аккаунт останется в Solvgram.")) { [weak self] in self?.store.deleteBackup(id: session.id) }
+            self.confirm(title: self.text("Delete this backup?", "Удалить эту резервную копию?"), message: self.text("The account stays signed in to typ0k.", "Аккаунт останется в typ0k.")) { [weak self] in self?.store.deleteBackup(id: session.id) }
         }))
         if session.loggedIn {
             sheet.addAction(UIAlertAction(title: self.text("Remove Account from App", "Убрать аккаунт из приложения"), style: .destructive, handler: { [weak self] _ in
                 guard let self else { return }
-                self.confirm(title: self.text("Remove account from Solvgram?", "Убрать аккаунт из Solvgram?"), message: self.text("The backup stays in Keychain. You can restore the account while this session remains active on Telegram.", "Копия останется в Связке ключей. Аккаунт можно восстановить, пока эта сессия активна в Telegram.")) { [weak self] in self?.store.removeFromApp(id: session.id) }
+                self.confirm(title: self.text("Remove account from typ0k?", "Убрать аккаунт из typ0k?"), message: self.text("The backup stays in Keychain. You can restore the account while this session remains active on Telegram.", "Копия останется в Связке ключей. Аккаунт можно восстановить, пока эта сессия активна в Telegram.")) { [weak self] in self?.store.removeFromApp(id: session.id) }
             }))
         }
         sheet.addAction(UIAlertAction(title: self.text("Cancel", "Отмена"), style: .cancel))

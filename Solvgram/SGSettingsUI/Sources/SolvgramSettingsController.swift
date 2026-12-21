@@ -264,13 +264,13 @@ private func solvScreen(env: SolvEnv, title: @escaping () -> String, peers: Sign
 }
 
 private func solvAskToRestart(env: SolvEnv) {
-    let alert = UIAlertController(title: nil, message: L("Solvgram will close to apply the changes. Open it again from the notification.", "Solvgram закроется, чтобы применить изменения. Откройте его снова из уведомления."), preferredStyle: .alert)
+    let alert = UIAlertController(title: nil, message: L("typ0k will close to apply the changes. Open it again from the notification.", "typ0k закроется, чтобы применить изменения. Откройте его снова из уведомления."), preferredStyle: .alert)
     alert.addAction(UIAlertAction(title: L("Later", "Позже"), style: .cancel))
     alert.addAction(UIAlertAction(title: L("Restart", "Перезапустить"), style: .default, handler: { _ in
         // iOS does not let an app relaunch itself: a notification opens Solvgram again.
         let content = UNMutableNotificationContent()
-        content.title = "Solvgram"
-        content.body = L("Settings applied. Tap to open Solvgram.", "Настройки применены. Нажмите, чтобы открыть Solvgram.")
+        content.title = "typ0k"
+        content.body = L("Settings applied. Tap to open typ0k.", "Настройки применены. Нажмите, чтобы открыть typ0k.")
         let request = UNNotificationRequest(identifier: "SolvgramRestart", content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1.0, repeats: false))
         UNUserNotificationCenter.current().add(request, withCompletionHandler: { _ in
             DispatchQueue.main.async {
@@ -556,7 +556,7 @@ private final class SolvTableController: UITableViewController, UISearchResultsU
         case let .appHeader(title):
             let bindings = self.env.context.sharedContext.applicationBindings
             (cell as? SolvHeroCell)?.updateAppHeader(title: title, isRussian: SolvgramSettings.isRussian, getActiveName: bindings.getAlternateIconName, availableNames: bindings.getAvailableAlternateIcons().map(\.name), onSelect: { [weak self] name, completion in
-                guard let self else { completion(false); return }
+                guard self != nil else { completion(false); return }
                 bindings.requestSetAlternateIconName(name, completion)
             })
         case let .slider(value, steps):
@@ -1063,7 +1063,7 @@ private func solvCategories() -> [[SolvCategory]] {
         [
             SolvCategory(id: "privacy", title: L("Privacy", "Конфиденциальность"), icon: SolvIcon(symbol: "solvgram.privacy", rgb: indigo), subtitle: L("Ghost Mode, stories, location, phone number", "Режим призрака, истории, геопозиция, номер"), build: solvPrivacy),
             SolvCategory(id: "messages", title: L("Messages", "Сообщения"), icon: SolvIcon(symbol: "solvgram.messages", rgb: teal), subtitle: L("Saved data, protected content and message menu", "Сохранённые данные, защищённый контент и меню сообщения"), build: solvMessages),
-            SolvCategory(id: "cache", title: L("Solvgram Cache", "Кеш Solvgram"), icon: SolvIcon(symbol: "solvgram.cache", rgb: teal), subtitle: L("Deleted messages, edits, disappearing, stories, media", "Удалённые, правки, исчезающие, истории, медиа"), build: solvCache),
+            SolvCategory(id: "cache", title: L("typ0k Cache", "Кеш typ0k"), icon: SolvIcon(symbol: "solvgram.cache", rgb: teal), subtitle: L("Deleted messages, edits, disappearing, stories, media", "Удалённые, правки, исчезающие, истории, медиа"), build: solvCache),
             SolvCategory(id: "chats", title: L("Chats", "Чаты"), icon: SolvIcon(symbol: "solvgram.chats", rgb: green), subtitle: L("Chat screen, input field, emoji, channels", "Экран чата, поле ввода, эмодзи, каналы"), build: solvChats),
             SolvCategory(id: "chatList", title: L("Chat List", "Список чатов"), icon: SolvIcon(symbol: "solvgram.chat-list", rgb: cyan), subtitle: L("List, stories, folders, tab bar", "Список, истории, папки, панель вкладок"), build: solvChatList),
             SolvCategory(id: "voice", title: L("Voice and Video Messages", "Голосовые и кружки"), icon: SolvIcon(symbol: "solvgram.voice", rgb: orange), subtitle: L("Voice changer, speech to text, round videos", "Изменение голоса, расшифровка, кружки"), build: solvVoice),
@@ -1177,7 +1177,7 @@ private func solvPrivacy(_ b: SolvBuild) -> [SolvSection] {
 
 private func solvCache(_ b: SolvBuild) -> [SolvSection] {
     let env = b.env
-    return [SolvSection(L("Solvgram Cache", "Кеш Solvgram"), SolvgramCacheCategory.allCases.map { category in
+    return [SolvSection(L("typ0k Cache", "Кеш typ0k"), SolvgramCacheCategory.allCases.map { category in
         env.open("cache." + category.rawValue, SolvgramCacheController.name(category), action: { env.push(SolvgramCacheController(context: env.context, category: category)) })
     } + [
         env.open("cache.exceptions", L("Saving Exceptions", "Исключения сохранения"), action: { env.push(SolvgramCaptureExceptionsController(context: env.context)) }),
@@ -1193,7 +1193,7 @@ private func solvMessages(_ b: SolvBuild) -> [SolvSection] {
             }),
         ]),
         SolvSection(L("Saved Data", "Сохранённые данные"), [
-            env.open("cache", L("Solvgram Cache", "Кеш Solvgram"), label: L("Saving and clearing on this device", "Сохранение и очистка на устройстве"), action: {
+            env.open("cache", L("typ0k Cache", "Кеш typ0k"), label: L("Saving and clearing on this device", "Сохранение и очистка на устройстве"), action: {
                 env.push(SolvgramCacheController(context: env.context))
             }),
         ]),
@@ -1211,7 +1211,7 @@ private func solvMessages(_ b: SolvBuild) -> [SolvSection] {
 private func solvMessageMenu(_ b: SolvBuild) -> [SolvSection] {
     let env = b.env
     return [
-        SolvSection(L("Long-Press Menu", "Меню по долгому нажатию"), footer: L("Items switched off stay in the Solvgram submenu.", "Выключенные пункты остаются в подменю Solvgram."), [
+        SolvSection(L("Long-Press Menu", "Меню по долгому нажатию"), footer: L("Items switched off stay in the typ0k submenu.", "Выключенные пункты остаются в подменю typ0k."), [
             env.sgToggle("contextShowSaveToCloud", L("Save to Saved Messages", "В «Избранное»")),
             env.sgToggle("contextShowHideForwardName", L("Forward Without Author", "Переслать без автора")),
             env.sgToggle("contextShowSelectFromUser", L("Select from User", "Выбрать от пользователя")),
@@ -1409,7 +1409,7 @@ private func solvLanguage(_ b: SolvBuild) -> [SolvSection] {
         }
     }
     return [
-        SolvSection(nil, footer: followsSystem ? L("Solvgram's own screens follow the device language, Russian or English. Turn this off to pick one.", "Экраны Solvgram следуют языку устройства: русский или английский. Выключите, чтобы выбрать язык.") : L("Solvgram's own screens use the language picked above.", "Экраны Solvgram на языке, выбранном выше."), rows),
+        SolvSection(nil, footer: followsSystem ? L("typ0k's own screens follow the device language, Russian or English. Turn this off to pick one.", "Экраны typ0k следуют языку устройства: русский или английский. Выключите, чтобы выбрать язык.") : L("typ0k's own screens use the language picked above.", "Экраны typ0k на языке, выбранном выше."), rows),
     ]
 }
 
@@ -1420,7 +1420,7 @@ private func solvRoot(_ b: SolvBuild) -> [SolvSection] {
     let query = b.query.trimmingCharacters(in: .whitespaces).lowercased()
     var sections: [SolvSection] = []
     if query.isEmpty {
-        sections.append(SolvSection([SolvRow(id: "appHeader", kind: .appHeader(title: "Solvgram"))]))
+        sections.append(SolvSection([SolvRow(id: "appHeader", kind: .appHeader(title: "typ0k"))]))
     }
 
     if !query.isEmpty {
@@ -1487,7 +1487,7 @@ private func solvRoot(_ b: SolvBuild) -> [SolvSection] {
     // Solvgram has its own major.minor version, separate from the Telegram version it is built on.
     let solvgramVersion = Bundle.main.infoDictionary?["SolvgramVersion"] as? String ?? ""
     let telegramVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-    sections.append(SolvSection(nil, footer: "Solvgram \(solvgramVersion) · Telegram \(telegramVersion)", []))
+    sections.append(SolvSection(nil, footer: "typ0k \(solvgramVersion) · Telegram \(telegramVersion)", []))
     return sections
 }
 

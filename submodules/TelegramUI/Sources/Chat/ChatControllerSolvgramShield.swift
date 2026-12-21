@@ -80,7 +80,7 @@ extension ChatControllerImpl {
             item = UIBarButtonItem(customDisplayNode: node)!
             item.target = self
             item.action = #selector(self.solvgramShieldPressed)
-            item.accessibilityLabel = "Solvgram"
+            item.accessibilityLabel = "typ0k"
             // A circle of its own left of the avatar: in the avatar's capsule, the bar's transitions drew the two
             // apart and snapped them back together.
             item.requiresOwnSection = true

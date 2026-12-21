@@ -96,7 +96,7 @@ final class SolvgramAppIconHeaderView: UIView, UIScrollViewDelegate {
         }
         self.titleLabel.font = UIFont.preferredFont(forTextStyle: .largeTitle).withTraits(.traitBold)
         self.authorLabel.font = UIFont.preferredFont(forTextStyle: .footnote)
-        self.authorLabel.text = "by solvaer's"
+        self.authorLabel.text = "Solvgram by solvaer's · Swiftgram · Telegram"
         self.authorLabel.textColor = .secondaryLabel
         self.statusLabel.font = UIFont.preferredFont(forTextStyle: .footnote)
         self.statusLabel.textColor = .secondaryLabel
