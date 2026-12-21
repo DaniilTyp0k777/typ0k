@@ -173,8 +173,18 @@ jobs:
           echo "SOLVGRAM_VERSION=$SOLVGRAM_VERSION" >> "$GITHUB_ENV"
           echo "Solvgram $SOLVGRAM_VERSION, Telegram $APP_VERSION (internal build $BUILD_NUMBER)"
 
+      - name: Restore compiled Swift modules
+        id: swift-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/bazel-cache
+          key: swift-v1-${{ runner.arch }}-${{ hashFiles('versions.json', 'MODULE.bazel.lock', '.bazelrc', 'solvgram.bazelrc') }}
+
       - name: Build
         run: |
+          # Only Swift compilation can use this shared disk cache. Keep the Objective-C
+          # BuildConfig, linked binaries, signing and packaging on this runner.
+          echo 'build --modify_execution_info=(?!SwiftCompile$|SwiftDeriveFiles$).*=+no-cache' >> solvgram.bazelrc
           python3 -u build-system/Make/Make.py \
             --overrideXcodeVersion \
             --cacheDir "$RUNNER_TEMP/bazel-cache" \
@@ -186,6 +196,35 @@ jobs:
             --outputBuildArtifactsPath "$RUNNER_TEMP/artifacts"
           mv "$RUNNER_TEMP/artifacts/Solvgram.ipa" "$RUNNER_TEMP/artifacts/typ0k.ipa"
           mv "$RUNNER_TEMP/artifacts/Solvgram.DSYMs.zip" "$RUNNER_TEMP/artifacts/typ0k.DSYMs.zip"
+
+      - name: Check cache before sharing
+        id: check-cache
+        if: steps.swift-cache.outputs.cache-hit != 'true'
+        run: |
+          python3 - <<'PY'
+          import json, mmap, os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          config = json.loads((root / "solvgram/configuration.json").read_text())
+          api_hash = config["api_hash"].encode()
+          for path in (root / "bazel-cache").rglob("*"):
+              if path.is_file() and path.stat().st_size:
+                  with path.open("rb") as source, mmap.mmap(source.fileno(), 0, access=mmap.ACCESS_READ) as data:
+                      if data.find(api_hash) != -1:
+                          print("::warning::Skipping cache upload because it includes build credentials.")
+                          break
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                  print("share=true", file=output)
+          PY
+
+      - name: Save compiled Swift modules
+        if: steps.check-cache.outputs.share == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/bazel-cache
+          key: ${{ steps.swift-cache.outputs.cache-primary-key }}
 
       - name: Disk usage after the build
         if: always()
