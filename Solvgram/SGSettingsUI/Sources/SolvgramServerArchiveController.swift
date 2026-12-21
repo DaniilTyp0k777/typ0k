@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import SolvgramIcons
 import SwiftSignalKit
 import TelegramCore
 import AccountContext
@@ -29,6 +30,7 @@ public final class SolvgramServerArchiveController: UITableViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        self.tableView.backgroundColor = Typ0kAppearance.background
         self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 56
         guard SolvgramServerArchive.serverFeaturesEnabled else {
@@ -95,6 +97,7 @@ public final class SolvgramServerArchiveController: UITableViewController {
 
     public override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundColor = Typ0kAppearance.surface
         var content = cell.defaultContentConfiguration()
         content.textProperties.numberOfLines = 0
         content.secondaryTextProperties.numberOfLines = 0
@@ -103,7 +106,7 @@ public final class SolvgramServerArchiveController: UITableViewController {
             content.text = self.text("Server Archive", "Серверный архив")
             content.secondaryText = self.text("Deleted · Edited · Disappearing", "Удалённые · Изменённые · Исчезающие")
             content.image = UIImage(systemName: "externaldrive.badge.icloud")
-            content.imageProperties.tintColor = .systemBlue
+            content.imageProperties.tintColor = Typ0kAppearance.mint
         } else if indexPath.section == 1 {
             switch indexPath.row {
             case 0:
@@ -145,7 +148,7 @@ public final class SolvgramServerArchiveController: UITableViewController {
             let reconnect = !self.state.connected || self.state.error == "unauthorized"
             if indexPath.row == 0 {
                 content.text = reconnect ? self.text("Connect with Code", "Подключить по коду") : self.text("Sync Now", "Синхронизировать")
-                content.textProperties.color = self.state.busy ? .tertiaryLabel : .systemBlue
+                content.textProperties.color = self.state.busy ? .tertiaryLabel : Typ0kAppearance.mint
             } else {
                 content.text = self.text("Disconnect This Device", "Отключить устройство")
                 content.textProperties.color = self.state.busy ? .tertiaryLabel : .systemRed

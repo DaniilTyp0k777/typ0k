@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import SolvgramIcons
 import SwiftSignalKit
 import TelegramCore
 import AccountContext
@@ -121,6 +122,7 @@ public final class SolvgramCacheController: UITableViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        self.tableView.backgroundColor = Typ0kAppearance.background
         self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 56
         self.stateDisposable = (self.cache.state |> deliverOnMainQueue).start(next: { [weak self] state in
@@ -254,6 +256,7 @@ public final class SolvgramCacheController: UITableViewController {
 
     public override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundColor = Typ0kAppearance.surface
         var content = cell.defaultContentConfiguration()
         content.textProperties.numberOfLines = 0
         content.secondaryTextProperties.numberOfLines = 0
@@ -272,7 +275,7 @@ public final class SolvgramCacheController: UITableViewController {
             content.text = Self.name(category)
             content.secondaryText = self.summary(category)
             content.image = UIImage(systemName: Self.symbol(category))
-            content.imageProperties.tintColor = .systemBlue
+            content.imageProperties.tintColor = Typ0kAppearance.mint
             cell.accessoryType = .disclosureIndicator
         case .saving:
             let (title, toggle) = self.toggleRows()[indexPath.row]

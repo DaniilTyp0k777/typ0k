@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import SolvgramIcons
 import AccountContext
 import SGSimpleSettings
 
@@ -25,6 +26,7 @@ final class SolvgramSessionBackupController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.tableView.backgroundColor = Typ0kAppearance.background
         self.title = self.text("Session Backup", "Резервная копия сессий")
         self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 74
@@ -64,6 +66,7 @@ final class SolvgramSessionBackupController: UITableViewController {
     }
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "backup", for: indexPath)
+        cell.backgroundColor = Typ0kAppearance.surface
         var content = cell.defaultContentConfiguration()
         content.textProperties.numberOfLines = 0
         content.secondaryTextProperties.numberOfLines = 0
@@ -73,7 +76,7 @@ final class SolvgramSessionBackupController: UITableViewController {
         content.textProperties.color = .label
         if indexPath.section == 0 {
             content.text = indexPath.row == 0 ? self.text("Create Backup", "Создать резервную копию") : self.text("Restore Sessions", "Восстановить сессии")
-            content.textProperties.color = .systemBlue
+            content.textProperties.color = Typ0kAppearance.mint
             if indexPath.row == 1 && self.sessions.isEmpty { cell.isUserInteractionEnabled = false; content.textProperties.color = .secondaryLabel }
         } else if indexPath.section == 1 {
             if self.sessions.isEmpty {

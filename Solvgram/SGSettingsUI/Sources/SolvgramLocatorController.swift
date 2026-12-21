@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import SolvgramIcons
 import AccountContext
 import TelegramCore
 import SGSimpleSettings
@@ -27,6 +28,7 @@ public final class SolvgramLocatorController: UITableViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        self.tableView.backgroundColor = Typ0kAppearance.background
         self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 64
         guard SolvgramServerArchive.serverFeaturesEnabled else {
@@ -105,13 +107,14 @@ public final class SolvgramLocatorController: UITableViewController {
 
     public override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundColor = Typ0kAppearance.surface
         var content = cell.defaultContentConfiguration()
         content.textProperties.numberOfLines = 0
         content.secondaryTextProperties.numberOfLines = 0
         let connected = self.context.solvgramServerArchive.currentState.connected
         if indexPath.section == 0 {
             content.text = self.text("Locator", "Локатор")
-            content.image = SolvgramSettingsIcons.image(named: "locator")
+            content.image = SolvIcon(symbol: "location").image(side: 34, traits: self.traitCollection)
             if !connected { content.secondaryText = self.text("Connect the server to start", "Подключите сервер для начала работы") }
             else if self.failure { content.secondaryText = self.text("Could not refresh. Pull to retry.", "Не удалось обновить. Потяните вниз для повтора.") }
             else if self.busy && self.state == nil { content.secondaryText = self.text("Loading…", "Загрузка…") }
@@ -135,7 +138,7 @@ public final class SolvgramLocatorController: UITableViewController {
             }
         } else {
             content.text = connected ? self.text("Add Profile", "Добавить профиль") : self.text("Connect Server", "Подключить сервер")
-            content.textProperties.color = self.busy ? .tertiaryLabel : .systemBlue
+            content.textProperties.color = self.busy ? .tertiaryLabel : Typ0kAppearance.mint
         }
         let actionable = indexPath.section == 2 || (indexPath.section == 1 && !(self.state?.profiles.isEmpty ?? true))
         cell.isUserInteractionEnabled = !actionable || !self.busy
