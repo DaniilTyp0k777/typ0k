@@ -133,7 +133,7 @@ private let clientNameKeys = Set(defaultPresentationStrings.primaryComponent.dic
         return nil
     }
     return key
-})
+}).union(["WebBrowser.Exception.OpenInApp", "Chat.ContextMenu.OpenInApp"])
 
 public func dictFromLocalization(_ value: Localization) -> [String: String] {
     var dict: [String: String] = [:]
